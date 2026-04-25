@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cothejc427ixv"]
+
+[ext_resource type="Script" uid="uid://bfl2eflgcvfyo" path="res://tower.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b3s1n5cxxbbbh" path="res://world_with_camera.tscn" id="2_0xm2m"]
+
+[node name="Tower" type="Control" unique_id=1020471076]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_0xm2m")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1311489118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer" unique_id=1262114354]
+custom_minimum_size = Vector2(480, 480)
+layout_mode = 2
+size_flags_horizontal = 0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer" unique_id=255285282]
+handle_input_locally = false
+size = Vector2i(480, 648)
+size_2d_override = Vector2i(480, 480)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Node2D" parent="HBoxContainer/SubViewportContainer/SubViewport" unique_id=1467535534 instance=ExtResource("2_0xm2m")]
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=1105584572]
+layout_mode = 2
+size_flags_horizontal = 3
